@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="simple-page">
+  <span class="eyebrow">Your little corner</span><h1>Hello, {{ session.get('name', 'friend') }}! 👋</h1>
+  <p>You are logged in. Have a look around the sample pages, or support this student project with a tiny ₹1 demo payment.</p>
+  <button class="btn" id="payButton">Pay ₹1</button>
+  <p class="small" id="paymentStatus">Payment is processed securely by Razorpay.</p>
+</section>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.getElementById("payButton").addEventListener("click", async () => {
+  const status = document.getElementById("paymentStatus");
+  status.textContent = "Preparing secure checkout…";
+  try {
+    const response = await fetch("/create-order", {method:"POST"});
+    const order = await response.json();
+    if (!response.ok) throw new Error(order.error || "Could not start payment.");
+    const options = {
+      key: order.key_id, amount: 100, currency: "INR",
+      name: "Little Text Hub", description: "Student project support",
+      order_id: order.order_id,
+      handler: async function (result) {
+        const verify = await fetch("/payment-success", {
+          method:"POST", headers:{"Content-Type":"application/json"},
+          body:JSON.stringify(result)
+        });
+        const data = await verify.json();
+        status.textContent = data.message || data.error || "Payment status received.";
+      },
+      theme: {color:"#7c6bc4"}
+    };
+    new Razorpay(options).open();
+    status.textContent = "Complete the payment in the secure checkout window.";
+  } catch (e) { status.textContent = e.message; }
+});
+</script>
+{% endblock %}

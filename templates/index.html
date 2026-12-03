@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">A tiny corner for curious minds</span>
+    <h1>Words are small.<br><em>Ideas are big.</em></h1>
+    <p>Welcome to Little Text Hub — a simple place to read, explore and play around with words.</p>
+    <div class="actions"><a class="btn" href="{{ url_for('signup') }}">Get started</a><a class="btn btn-light" href="{{ url_for('about') }}">Know more</a></div>
+  </div>
+  <div class="book-art"><div class="book">✍️<small>YOUR NEXT<br>BIG IDEA</small></div><span class="spark">✦</span><span class="dot">●</span></div>
+</section>
+<section class="three">
+  <article><div class="emoji">💡</div><h3>Explore ideas</h3><p>Browse a few friendly pages and find inspiration.</p></article>
+  <article><div class="emoji">📖</div><h3>Read a little</h3><p>Enjoy short notes, quotes and creative prompts.</p></article>
+  <article><div class="emoji">🌱</div><h3>Keep learning</h3><p>A small project that can grow with your ideas.</p></article>
+</section>
+{% endblock %}
